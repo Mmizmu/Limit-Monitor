@@ -2,7 +2,7 @@
 
 一款独立开发的 Android 额度查看工具，使用 4×1 桌面组件展示五小时和每周两个窗口的剩余比例及重置时间。
 
-**非官方项目。** 本项目由独立开发者维护，与 OpenAI 没有隶属关系，未获 OpenAI 赞助或背书。仓库用于源码展示，未提供安装包。原创部分[保留版权](COPYRIGHT.md)，另见[第三方组件与许可](THIRD_PARTY.md)。
+**非官方项目。** 本项目由独立开发者维护，与 OpenAI 没有隶属关系，未获 OpenAI 赞助或背书。[下载正式版 APK](https://github.com/Mmizmu/Limit-Monitor/releases/tag/v1.0.0) · [隐私与安全说明](PRIVACY.md)。原创部分[保留版权](COPYRIGHT.md)，另见[第三方组件与许可](THIRD_PARTY.md)。
 
 ## 界面与刷新
 
@@ -26,7 +26,7 @@
 
 ## 构建环境
 
-适配 ARM64 真机，最低 Android 8，目标 Android 16。使用 JDK 25、SDK 36、Build-Tools 36.0.0、Gradle Wrapper 9.1.0、AGP 8.13.2 与 Kotlin 2.2.21。
+仅支持 ARM64 真机，最低 Android 8，目标 Android 16。使用 JDK 25、SDK 36、Build-Tools 36.0.0、Gradle Wrapper 9.1.0、AGP 8.13.2 与 Kotlin 2.2.21。
 
 仓库不含大型原生客户端。Windows 构建时，先检查并运行 [Restore-Client.ps1](Restore-Client.ps1)，从上游固定版本下载并校验 SHA-256。未恢复客户端时，登录与读取无法工作。
 
@@ -36,6 +36,6 @@
 .\gradlew.bat assembleDebug assembleRelease
 ```
 
-Release 默认未签名。签名材料应独立保管，后续升级需使用相同应用 ID 和签名。Debug 与 Release 数据相互隔离，只有 Debug 含演示模式。
+本地 Gradle 构建的 Release 默认未签名。GitHub Releases 提供已签名的 APK，个人可免费下载安装。签名材料应独立保管，后续升级需使用相同应用 ID 和签名。Debug 与 Release 数据相互隔离，只有 Debug 含演示模式。
 
 [兼容性与测试范围](TESTING.md)

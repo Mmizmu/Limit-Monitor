@@ -63,7 +63,8 @@ object PlusProvider:UsageProvider {
         var keep=!login
         val resolver=Resolver()
         try {
-            dir.mkdirs()
+            cleanup()
+            check(dir.mkdirs())
             File(dir,"config.toml").writeText("cli_auth_credentials_store = \"file\"\n[analytics]\nenabled = false\n")
             if(!login) auth.writeBytes(unseal(vault.readBytes()))
             val exe=File(context.applicationInfo.nativeLibraryDir,"libmetercli.so")
@@ -104,7 +105,7 @@ object PlusProvider:UsageProvider {
                     if(browser) {
                         val url=r.getString("authUrl")
                         val uri=java.net.URI(url)
-                        require(uri.scheme=="https" && uri.host=="auth.openai.com" && uri.userInfo==null)
+                        require(uri.scheme=="https" && uri.host=="auth.openai.com" && uri.userInfo==null && uri.port in listOf(-1,443))
                         browserUrl.value=url
                     } else {
                     require(r.getString("verificationUrl")=="https://auth.openai.com/codex/device")
@@ -117,7 +118,7 @@ object PlusProvider:UsageProvider {
                         message.value="授权未完成，请核对官方错误提示"
                         return@withContext Reading.Unauthorized
                     }
-                    keep=true
+                    // Commit a new session only after matching the subscription and windows.
                     message.value="授权成功，正在读取额度…"
                 }
                 send("""{"id":3,"method":"account/rateLimits/read"}""")
@@ -143,7 +144,10 @@ object PlusProvider:UsageProvider {
                     return@withContext Reading.Unauthorized
                 }
                 message.value=if(data.last==null) "缺少两个额度窗口" else "已读取 Plus 额度"
-                if(data.last==null) Reading.Retry() else Reading.Success(data)
+                if(data.last==null) Reading.Retry() else {
+                    keep=true
+                    Reading.Success(data)
+                }
             } finally { timer.cancel();process.destroy();if(!process.waitFor(1,TimeUnit.SECONDS))process.destroyForcibly() }
         } catch(e:Exception) {
             if(e is CancellationException) throw e

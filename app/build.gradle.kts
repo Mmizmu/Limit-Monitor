@@ -11,6 +11,7 @@ android {
     defaultConfig {
         applicationId = "com.personal.limitmonitor"
         minSdk = 26
+        ndk { abiFilters += "arm64-v8a" }
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"

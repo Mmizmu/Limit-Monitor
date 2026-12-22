@@ -10,6 +10,6 @@
 | Android Gradle Plugin、AndroidX、Compose、Material 3、DataStore、WorkManager | [Android 开源项目](https://source.android.com/docs/setup/about/licenses)与 [AndroidX](https://android.googlesource.com/platform/frameworks/support/)，构建工具及 Android 库 | 主要采用 Apache 2.0，具体以各构件的许可证和声明为准 |
 | JUnit 4.13.2 | [JUnit 4](https://github.com/junit-team/junit4)，仅用于测试 | [Eclipse Public License 1.0](https://github.com/junit-team/junit4/blob/r4.13.2/LICENSE-junit.txt) |
 
-直接依赖的版本见 [app/build.gradle.kts](app/build.gradle.kts)。本仓库不提供 APK 或 Codex 可执行文件。构建出的 APK 会包含客户端及运行时依赖。本表列出主要直接依赖，未逐项审计所有传递依赖和客户端内嵌库。如需分发构建产物，应先取得原创部分的相应许可并单独核对所用版本的许可、声明和服务条款。
+直接依赖的版本见 [app/build.gradle.kts](app/build.gradle.kts)。源码树不含 Codex 可执行文件，Releases 的 APK 含上游原版客户端与运行时依赖。随包提供 [Ratatui MIT 许可](app/src/main/assets/third_party/Ratatui-LICENSE.txt)、[运行时依赖说明](app/src/main/assets/third_party/DEPENDENCIES.txt) 及上表所列的 Codex 许可与声明。本表列出主要直接依赖，未逐项审计所有传递依赖和客户端内嵌库。如需分发构建产物，应先取得原创部分的相应许可并单独核对所用版本的许可、声明和服务条款。
 
 OpenAI、ChatGPT、Codex 等名称用于说明兼容性及依赖来源，相关商标归各自权利人所有。

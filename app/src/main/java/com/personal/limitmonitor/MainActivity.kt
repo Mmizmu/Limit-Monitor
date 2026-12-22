@@ -167,7 +167,7 @@ class MainActivity: ComponentActivity() {
                 "授权" -> {
                     CardBlock {
                         Text("使用 ChatGPT 登录",Modifier.padding(vertical=16.dp),fontWeight=FontWeight.Bold,fontSize=19.sp)
-                        Text("使用内置官方 Codex 登录流程，仅查询已核对的 Plus 额度。授权范围由官网列出，并非只读令牌。请仅在官方页面输入本机生成的代码，不要分享。",color=muted)
+                        Text("非官方工具。通过 Codex 查询 Plus 额度，授权权限可能超出只读范围。会话加密保存在本机，运行时有临时明文文件。仅在官网输入本机生成的代码，请勿分享。",color=muted)
                         Spacer(Modifier.height(16.dp))
                         if(code.isNotEmpty()) Text(code,Modifier.align(Alignment.CenterHorizontally),fontSize=31.sp,color=mint)
                         Text(msg.ifEmpty { "浏览器登录会回到本机。设备码方式需开启对应权限。" },Modifier.padding(vertical=16.dp))
