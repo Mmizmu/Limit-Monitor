@@ -1,13 +1,7 @@
-Limit Monitor 1.0.0 - runtime acknowledgements
-
-The APK contains the unmodified OpenAI Codex ARM64 Linux musl executable,
-release rust-v0.179.0, renamed libmetercli.so for Android packaging.
-https://github.com/openai/codex/releases/tag/rust-v0.179.0
-See Codex-LICENSE.txt, Codex-NOTICE.txt and Ratatui-LICENSE.txt.
-
-The Android application uses AndroidX (including Compose and WorkManager),
-Kotlin, kotlinx.coroutines, JetBrains annotations, Guava ListenableFuture,
-Okio and JSpecify. The Apache License, Version 2.0 is reproduced in
-Codex-LICENSE.txt. See also META-INF for embedded library notices.
-Source and dependency list: https://github.com/Mmizmu/Limit-Monitor
-No endorsement by these projects or OpenAI is implied.
+Limit Monitor 1.1.0
+Kotlin standard library, AndroidX DataStore Preferences Proto (Apache License 2.0)
+and its repackaged Protocol Buffers runtime. See bundled notices.
+Modified Kotlin adaptation of login and usage requests from OpenAI Codex rust-v0.179.0
+https://github.com/openai/codex/tree/rust-v0.179.0/codex-rs
+See Codex-LICENSE.txt and Codex-NOTICE.txt. No Codex executable is bundled.
+The sign-in page may identify Codex. Limit Monitor is independent of OpenAI.

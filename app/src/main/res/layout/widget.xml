@@ -1,6 +1,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
-<ImageView android:id="@+id/face" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/preview" android:contentDescription="Limit Monitor"/>
+<ImageView android:id="@+id/face" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/preview" android:contentDescription="@string/widget_name"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-<TextView android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="7" android:contentDescription="刷新额度"/>
-<TextView android:id="@+id/open" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" android:contentDescription="打开应用"/>
+<TextView android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="7" android:contentDescription="@string/widget_refresh"/>
+<TextView android:id="@+id/open" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" android:contentDescription="@string/widget_open"/>
 </LinearLayout></FrameLayout>
+

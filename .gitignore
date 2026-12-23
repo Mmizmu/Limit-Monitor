@@ -19,3 +19,8 @@ auth.json
 keystore.properties
 signing.properties
 evidence/
+*.gcm
+*.tmp
+*.p8
+*.der
+*.mobileprovision

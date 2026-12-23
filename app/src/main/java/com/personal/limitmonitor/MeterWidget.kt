@@ -6,8 +6,8 @@ import android.content.*
 import android.os.Bundle
 import android.widget.RemoteViews
 import android.widget.Toast
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
+
+
 import kotlin.math.roundToInt
 
 fun Context.widgetIds() = AppWidgetManager.getInstance(this).getAppWidgetIds(ComponentName(this,MeterWidget::class.java))
@@ -18,8 +18,8 @@ fun Context.dim(id:Int): Pair<Int,Int> {
     val h = o.getInt(if(landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
     return (if(w<50) 280 else w.coerceAtMost(600)) to (if(h<20) 70 else h.coerceAtMost(180))
 }
-suspend fun Context.redraw() {
-    val p = store.data.first()
+fun Context.redraw() {
+    val p = prefs
     val manager = AppWidgetManager.getInstance(this)
     val action = PendingIntent.getBroadcast(this,0,Intent(this,MeterWidget::class.java).setAction("meter.refresh"),PendingIntent.FLAG_IMMUTABLE)
     val home = PendingIntent.getActivity(this,0,Intent(this,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE)
@@ -41,11 +41,11 @@ class MeterWidget: AppWidgetProvider() {
     override fun onReceive(c:Context, i:Intent) {
         super.onReceive(c,i)
         val pending = goAsync()
-        CoroutineScope(Dispatchers.IO).launch {
+        io.execute {
             try {
                 if(i.action=="meter.refresh") {
                     if(PlusProvider.authorized) c.enqueueRefresh() else c.redraw()
-                    if(!PlusProvider.authorized) withContext(Dispatchers.Main) {
+                    if(!PlusProvider.authorized) android.os.Handler(android.os.Looper.getMainLooper()).post {
                         Toast.makeText(c,"请打开 Limit Monitor 登录",Toast.LENGTH_SHORT).show()
                     }
                 } else c.redraw()
@@ -53,3 +53,4 @@ class MeterWidget: AppWidgetProvider() {
         }
     }
 }
+

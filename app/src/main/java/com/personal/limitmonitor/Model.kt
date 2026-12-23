@@ -61,3 +61,10 @@ fun decode(plan:String, bucket:String, rows:List<OfficialWindow>, now:Long):Usag
     }
     return Usage(read(300),read(10080))
 }
+fun canRetry(attempt:Int,interval:Int)=attempt<3 && interval>0
+fun Usage.complete()=listOf(h,week).all{it.percent!=null && it.reset!=null}
+fun windowFromSeconds(seconds:Int,used:Number?,reset:Number?):OfficialWindow? {
+    if(seconds!=18000 && seconds!=604800)return null
+    if(used==null || used.toDouble() !in 0.0..100.0 || reset==null || reset.toLong() !in 1L..9999999999L)return null
+    return OfficialWindow(seconds/60,used.toInt(),reset.toLong())
+}

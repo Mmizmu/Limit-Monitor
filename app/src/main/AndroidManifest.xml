@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:name=".MeterApp" android:label="${meterName}" android:icon="@drawable/meter" android:dataExtractionRules="@xml/exclusions" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <application android:usesCleartextTraffic="false" android:name=".MeterApp" android:label="${meterName}" android:icon="@drawable/meter" android:dataExtractionRules="@xml/exclusions" android:allowBackup="false" android:fullBackupContent="false" android:theme="@android:style/Theme.Material.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -12,5 +13,13 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
         </receiver>
+        <service android:name=".MeterJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+        <receiver android:name=".Upgraded" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+        </receiver>
     </application>
 </manifest>
+
+
+
+

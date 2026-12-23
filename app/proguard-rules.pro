@@ -1,0 +1,1 @@
+-keepclassmembers class androidx.datastore.preferences.PreferencesProto$* { <fields>; }
