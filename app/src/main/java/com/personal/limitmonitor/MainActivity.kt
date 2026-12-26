@@ -96,6 +96,7 @@ class MainActivity:Activity(){
     }
     override fun onResume(){
         super.onResume();foreground=true;changed={render()};render()
+        if(page=="重置提醒")io.execute{applicationContext.schedule(false)}
     }
     override fun onPause(){
         foreground=false;changed=null;main.removeCallbacks(due);super.onPause()
@@ -181,11 +182,12 @@ class MainActivity:Activity(){
                 line(card(),"仅 Wi-Fi",if(p.wifi())"开" else "关"){change{putBoolean("wifi",!p.wifi())}}
                 add(txt("系统可能延迟执行。仅手动模式关闭定时及到期刷新。",14,muted))
             }
+            "重置提醒"->resetSettings()
             "外观设置"->appearance()
             else->{
                 val c=card()
                 line(c,"授权状态",if(p.badge()=="登录")"授权过期" else if(provider.authorized)"已保存授权" else "未授权"){go("授权")}
-                listOf("重新授权","刷新间隔","外观设置").forEach{n->line(c,n){go(if(n=="重新授权")"授权" else n)}}
+                listOf("重新授权","刷新间隔","重置提醒","外观设置").forEach{n->line(c,n){go(if(n=="重新授权")"授权" else n)}}
                 line(c,"清空额度缓存"){applicationContext.clearMeter(false);toast("已请求清空")}
                 line(c,"退出登录"){applicationContext.clearMeter(true);go("Limit Monitor")}
                 if(choices.isNotEmpty()){
@@ -224,6 +226,3 @@ class MainActivity:Activity(){
         add(c)
     }
 }
-
-
-

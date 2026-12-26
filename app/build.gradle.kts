@@ -10,8 +10,8 @@ android {
         applicationId = "com.personal.limitmonitor"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         manifestPlaceholders["meterName"] = "Limit Monitor Debug"
     }
     buildTypes {
@@ -36,7 +36,3 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences-proto:1.1.7")
     testImplementation("junit:junit:4.13.2")
 }
-
-
-
-

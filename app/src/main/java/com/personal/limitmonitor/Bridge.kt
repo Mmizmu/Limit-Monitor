@@ -51,6 +51,7 @@ class MeterApp:android.app.Application(){
     override fun onCreate(){super.onCreate()
         PlusProvider.context=this
         migratePreferences()
+        prepareAlerts()
     }
 }
 object PlusProvider {
@@ -251,6 +252,3 @@ object PlusProvider {
         }finally{code="";browserUrl="";loop=null}
     }
 }
-
-
-
